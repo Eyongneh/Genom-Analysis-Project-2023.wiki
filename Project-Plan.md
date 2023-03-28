@@ -22,14 +22,17 @@ To fulfill the objetcive of the project, two different analyses will be performe
 
 _**table1**: PacBio analysis of DNA raw reads_
 
-### 2. Differential expression analysis
+### 2. RNA Differential expression analysis
+| s/n|analysis| Softeware| Expected running time |
+| -- | -------- | -------- | -------- |
+| 2.1 | Quality check | FastQC |  |
+| 2.2 | Reads pre-processing| Trimmomatic| ~ 15min per file, 5 files (2 cores) |
+| 2.3 | Quality check|  FastQC |  |
+| 2.4 |Mapping and aligning to assembly | BWA, SAMtools | ~ 5h (2 cores) |
+| 2.5| Row 5, Column 2 | HTSeq| ~ 8h|
+| 2.6| Differential expression analysis| Deseq 2 (R library) | |
 
-|s/n| Analysis|Software|Expected run time|
+**Table 2:** :  Analysis of Illumina transcriptome raw reads### 
 
-|--||----------|----------|----------|
-
-|2.1| Quality check | FastQC ||||
-
-|2.2| Reads pre-processing| Row 2, Column 2 |
-|||||||
-
+### 3 Extra Analysis
+Extra analysis can be performed with the availability of time
