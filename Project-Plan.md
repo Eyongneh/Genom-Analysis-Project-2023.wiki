@@ -39,7 +39,7 @@ Extra analysis can be performed with the availability of time
 
 ### Workflow
 ![flowchart drawio (1)](https://user-images.githubusercontent.com/129198915/228379391-9fbcb75e-debd-454d-9e01-d1d7b0dd4ef5.png)
-
+* NB: aligned reads files from mapping should be in BAM format to reduce size of the file
 
 **figure 1**: Input/output workflow diagram. The peach and  purple boxes represent actions and the blue ones visualisation, with the corresponding software in parentheses. The green box represents one software conducting multiple steps. The text outside of boxes represents the data used for the analyses and its format.
 
