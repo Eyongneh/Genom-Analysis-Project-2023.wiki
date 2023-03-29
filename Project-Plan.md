@@ -37,9 +37,25 @@ _**table1**: PacBio analysis of DNA raw reads_
 ### 3 Extra Analysis
 Extra analysis can be performed with the availability of time
 
+ * Assembly refinement and comparison with other software
+
+*  Annotation refinement (verification and improvement).
+
+*  Analysis of metabolic and other functional capabilities
+
+*  Comparative genomics: comparison of genes in common with 1 or more species
+
+ * Identification of other sequences within the genome (promoters, repeats, mobile elements, ...)
+
+ * Deeper analysis of the differential expression results: e.g. thorough evaluation of 
+ systems and genes that are differentially expressed, comparison with the results in
+ the published paper
+
+
 ### Workflow
-![flowchart drawio (1)](https://user-images.githubusercontent.com/129198915/228379391-9fbcb75e-debd-454d-9e01-d1d7b0dd4ef5.png)
-* NB: aligned reads files from mapping should be in BAM format to reduce size of the file
+![flowchart edited drawio](https://user-images.githubusercontent.com/129198915/228560532-4b1a822a-01cf-4792-a0fb-564232897176.png)
+
+* NB: aligned reads files from mapping (using SAMTools) should be in BAM format to reduce size of the file
 
 **figure 1**: Input/output workflow diagram. The peach and  purple boxes represent actions and the blue ones visualisation, with the corresponding software in parentheses. The green box represents one software conducting multiple steps. The text outside of boxes represents the data used for the analyses and its format.
 
