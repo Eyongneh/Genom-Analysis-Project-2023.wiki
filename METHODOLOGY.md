@@ -27,6 +27,12 @@ QUAST (Quality Assessment Tool for Genome Assemblies) was used to generate a sum
 
 -r is the reference genome
 
+The following table is a summary report from QUAST's output
+
+![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/b83f8a80-4dcd-4a6b-9177-b60cd39ff588)
+
+Two out of the three contigs aligned to the reference genome; however, and one was labeled as missassembled, probably because the alignment to the reference genome was not perfect. The remaining one contigs did not align to the reference, probably because they are shorter, less reliable sequences than the longest contig, so it is unlikely that these contigs contained relevant information and they can be excluded from later analyses.
+
 
 
 
