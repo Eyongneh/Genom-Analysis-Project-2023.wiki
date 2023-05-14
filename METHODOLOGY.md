@@ -20,7 +20,13 @@ The result of the assembly was a total of 3 contigs, with the largest one being 
 After the assembly, assessing its quality is needed to see if it had to be reassembled or rechecked. For this, various software were used,I used QUAST and MUMmerplot as an extra check on the evaluation analysis were used for this purpose
 
 QUAST (Quality Assessment Tool for Genome Assemblies) was used to generate a summary report of different metrics, plots of cumulative contig length, Nx and GC content, among others. An Icarus output is also generated, which displays the alignment of the contigs on the reference genome. The following code was used to run QUAST
+
 ![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/b4fe8a05-8cf5-48bd-ae4c-fc6e0eb6f531)
+
+-o indicates the output directory
+
+-r is the reference genome
+
 
 
 
