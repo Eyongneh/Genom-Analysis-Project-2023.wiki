@@ -4,17 +4,26 @@ Using the trimmed reads from trimmomatics, we then map the reads to our genome a
 
 The output of BWA produces alignement in BAM files, which can be sorted using samtools and corverted to SAM files. This sorted SAM alignment is then used in HTSeq to get the count information of each gene. HTSeq uses a GFF file format, which is one of the output file from prokka ( but I first removed all the fasta sequences in the GFF file). To produce alignment using BWA, we have to index our genome. The genome used here is output fna given by prokka.
 
-for SAMPLE in ERR2036629 ERR2036630 ERR2036631 ERR2036632 ERR2036633
-do
-    #Index the genome assembly
-    bwa index $REFERENCE
-    #Map the reads
-    bwa mem $REFERENCE $INPUT_FILE/${SAMPLE}_1P.fq.gz $INPUT_FILE/${SAMPLE}_2P.fq.gz | samtools sort -o ${SAMPLE}.bam -
-    #Index the sorted alignments to improve search speed
-    samtools index ${SAMPLE}.bam
-    #Count features
-    htseq-count --format=bam --stranded=reverse --type=CDS --order=pos --idattr=ID ${SAMPLE}.bam $ANNOTATION_FILE/03_prokkamodified_L_ferri.gff > ${SAMPLE}_htseq_counts.txt
-done
+    **for SAMPLE in ERR2036629 ERR2036630 ERR2036631 ERR2036632 ERR2036633**
+    **do**
+    **#Index the genome assembly**
+
+    **bwa index $REFERENCE**
+
+    **#Map the reads**
+
+    **bwa mem $REFERENCE $INPUT_FILE/${SAMPLE}_1P.fq.gz $INPUT_FILE/${SAMPLE}_2P.fq.gz | samtools sort -o ${SAMPLE}.bam -**
+
+    **#Index the sorted alignments to improve search speed**
+
+    **samtools index ${SAMPLE}.bam**
+
+    **#Count features**
+
+    **htseq-count --format=bam --stranded=reverse --type=CDS --order=pos --idattr=ID ${SAMPLE}.bam $ANNOTATION_FILE/03_prokkamodified_L_ferri.gff > 
+    ${SAMPLE}_htseq_counts.txt**
+
+    **done**
 
 mem is the BWA algorithm used (BWA-MEM), which is designed for sequences ranging from 70bp-1Mbp. It is also the faster and more accurate out of the three different BWA algorithms.
 -o is the output from the indexing in Bam file format
@@ -37,12 +46,60 @@ and pipped to HTSeq for reads counting.
 
 In this section, differential expression analysis is conducted to find the difference in gene expression between the two conditions (continuous culture with iron and bioleaching cultures containing chalcopyrite(CuFeS2)) in which the organism have grown. For this analysis, output of htseq is used in a R package called DESeq2. The input for DESeq2 is created as from the [manual](https://bioc.ism.ac.jp/packages/2.14/bioc/vignettes/DESeq2/inst/doc/beginner.pdf). The two input files for the DESeq2 are two tables, one with the counts and the the other with the two conditions
 
-   ![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/f9941d2c-04ad-4fa7-9e5e-82720dc8b6c2)
+![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/f9941d2c-04ad-4fa7-9e5e-82720dc8b6c2)
+
 **Table 1: Table with counts from each HTSEQ sample**
 
+![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/102d6082-d602-486c-ad40-b0fafab89734)
 
-  ![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/102d6082-d602-486c-ad40-b0fafab89734)
-**Table 2 : Table with each sample amd its condition**
+**Table 2 : Table with each sample amd its condition (metadData)**
+
+The above datasets were inported into R using the following codes:
+
+HTSEQ.combined <- read.csv("C:/Users/HP/Desktop/GENOME ANALYSIS/HTSEQ Files/HTSEQ combined.csv")
+
+sampleFiles <- grep("ERR",list.files(directory),value=TRUE)
+sampleNames <- c("ERR2036629",  "ERR2036630",  "ERR2036631",  "ERR2036632", "ERR2036633")
+sampleCondition <- c("Continuous",  "Continuous",  "Bioleaching",  "Bioleaching", "Continuous")
+
+sampleTable <- data.frame(sampleName = sampleNames,
+                          fileName = sampleFiles,
+                          condition = sampleCondition)
+
+From the both input files, a DESeq dataset(dds) was created using the following code:
+
+**dds <- DESeqDataSetFromMatrix(countData=HTSEQ.combined,**
+ 
+                              **colData=metaData, **
+
+                              **design=~condition, tidy=TRUE)**
+
+ Summary results of differential expression was obtained by using the function **results(dds)**. The output shows the number and percentage of genes that are more expressed (up) or less expressed (down) in the Bioleaching culture samples as to the Continuous culture samples.
+
+![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/858c4389-737a-4c72-9748-c6a2445d7680)
+
+It is seen that arount ~395(15.3%) genes are differentially expressed.
+
+Different summary plots (PCA) was constructed from the dds dataset  or res results
+![Rplot_PCA](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/a8107f28-f057-4eab-aaf9-333cb797abb0)
+
+**PCA plot showing expression levels in the two conditions**
+
+When we plot the samples,two differentiated clusters can be seen, one with Bioleaching samples  and the other with continuoes culture. 84% of the variance is explained by PC1, which tells about the difference between the two types of cultures conditions This supports differential expression of the organism in different conditions. The PC2 having 9% of the variation explains differences between the samples. This suggests that, majority of the difference is between the cultures conditions and there is a small fraction of difference between samples which may be due to experimental conditions, environmental conditions and others.
+
+![Rplot valcano new](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/9ac2242b-2ac2-41f7-99ad-3a2082d43f3f)
+
+More expressed genes in the bioleaching culture show higher levels of expression than those which are more expressed under continues conditions. Moreover, those genes with a higher expression for the bioleaching culture are more significant overall, as they appear closer to the upper right corner in the figure above
+
+![Rplot_newMAplot](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/d714ce55-5d7b-4345-a246-515b2924b293)
+
+**MA plot showing expression anaysis**
+
+
+
+
+
+
 
 
 
