@@ -75,14 +75,38 @@ The output from Prokka is a directory with various files that contain informatio
 
 organism: Genus species strain
 contigs: 2
+
 bases: 2619189
+
 CDS: 2621
+
 CRISPR: 1
+
 rRNA: 6
+
 tRNA: 51
+
 tmRNA: 1
 
+Pokka was ran and it identified 2679 genes of which 2621 are CDS The result is almost similar to the results from the article, where they have 2541 genes with 2,486 coding sequence. The difference in numbers  might be due to difference in paramters used while runnng prokka to identify these genes.
 
+# EggNogMapper
+
+
+
+
+# Questions
+
+- What do measures like N50, N90, etc. mean? How can they help you evaluate the
+quality of your assembly? Which measure is the best to summarize the quality of
+the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
+- How does your assembly compare with the reference assembly? What can have
+caused the differences?
+- Why do you think your assembly is better/worse than the public one?
+- When running metaQuast for a metagenome, it may happen that very few contigs
+map back to the reference genomes.
+- Is this expected?
+- Does that mean your assembly is bad? Why?
 
 
 
