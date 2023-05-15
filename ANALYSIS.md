@@ -133,6 +133,8 @@ Figure 3: Synteny plots. ACT synteny plots can be seen here The L
 
 The blastn search will output a BLAST archive file, indicated by the - outfmt 6 flag. ML-04 species was used to get a pairwise alignment with the -query input of the prokka .gff file
 
+There are some glaring similarities as was expected. These is because these organisms are very closely related. There are three blocks of the genome in Leptospirillum ferriphilum T where the order is swapped compared to the ML-04 strain (hence the blue color), but within these blocks, genes follow the same order. In regions of lower homology marked in red,the genes seems to be oriented similarly in both strains, the percentage of identity is between 90-100%. Generally we can conclude that the order of genes is conserved, but genomic fragments are inverted. 
+
 # Question
 
 - How relevant is the output format that you choose?
