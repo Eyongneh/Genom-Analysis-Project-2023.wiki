@@ -35,14 +35,14 @@ and pipped to HTSeq for reads counting.
 
 # DESEQ Analysis
 
-In this section, differential expression analysis is conducted to find the difference in gene expression between the two conditions (continuous culture with iron and bioleaching cultures containing chalcopyrite(CuFeS2)) in which the organism have grown. For this analysis, output of htseq is used in a R package called DESeq2. The input for DESeq2 is created as from the [manual](https://bioc.ism.ac.jp/packages/2.14/bioc/vignettes/DESeq2/inst/doc/beginner.pdf). The two input files for the DESeq2 are [table with conditon](https://github.com/akshaips/GenomeAnalysis/blob/master/images/deseq/condition_table.csv) and [count table](https://github.com/akshaips/GenomeAnalysis/blob/master/images/deseq/count_table.csv). The R script used for DESeq2 is [here](https://github.com/akshaips/GenomeAnalysis/blob/master/scripts/deseq2.r).
+In this section, differential expression analysis is conducted to find the difference in gene expression between the two conditions (continuous culture with iron and bioleaching cultures containing chalcopyrite(CuFeS2)) in which the organism have grown. For this analysis, output of htseq is used in a R package called DESeq2. The input for DESeq2 is created as from the [manual](https://bioc.ism.ac.jp/packages/2.14/bioc/vignettes/DESeq2/inst/doc/beginner.pdf). The two input files for the DESeq2 are two tables, one with the counts and the the other with the two conditions
 
-![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/f9941d2c-04ad-4fa7-9e5e-82720dc8b6c2)
+   ![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/f9941d2c-04ad-4fa7-9e5e-82720dc8b6c2)
+**Table 1: Table with counts from each HTSEQ sample**
 
 
-
-![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/102d6082-d602-486c-ad40-b0fafab89734)
-
+  ![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/102d6082-d602-486c-ad40-b0fafab89734)
+**Table 2 : Table with each sample amd its condition**
 
 
 
