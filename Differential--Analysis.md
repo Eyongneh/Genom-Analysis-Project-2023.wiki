@@ -3,7 +3,7 @@
 
 Using the trimmed reads from trimmomatics, we then map the reads to our genome and count the number of alignment on each gene. We can use Burrows Wheeler Alignment for this purpose(BWA tool). The algorithm we can use is BWA-MEM, which is for sequences between 70bp to 1 Mbp in length.
 
-The output of BWA produces alignement in BAM files, which can be sorted using samtools and corverted to SAM files. This sorted SAM alignment is then used in HTSeq to get the count information of each gene. HTSeq uses a GFF file format, which is one of the output file from prokka ( but I first removed all the fasta sequences in the GFF file). To produce alignment using BWA, we have to index our genome. The genome used here is output fna given by prokka.
+The output of BWA produces alignement in SAM files, which can be sorted using samtools and corverted to BAM files. This sorted BAM alignment is then used in HTSeq to get the count information of each gene. HTSeq uses a GFF file format, which is one of the output file from prokka ( but I first removed all the fasta sequences in the GFF file). To produce alignment using BWA, we have to index our genome. The genome used here is output fna given by prokka.
 
     **for SAMPLE in ERR2036629 ERR2036630 ERR2036631 ERR2036632 ERR2036633**
     **do**
@@ -103,6 +103,11 @@ More expressed genes in the bioleaching culture show higher levels of expression
 HeatMap of selected genes of interest that are discusssed in the papaer believed to be responsible for the metabolic capabalities of species grown in the Bioleaching condition.
 It can be seen that there is a distinct differences in the rate of expression of these gene in these two conditions. Most of the genes highly expressed in the Bioleaching condition are either lowly or not expressed expressed in the contineous condition
 
+Also from filtering the data to plot heatmap for significant important genes, I tried to extract the genes and their functions to see if they are actually associated with the metabolic pathways discussed in the paper
+
+![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/c6543589-bfcb-4c8d-a6d3-b8586dab0583)
+
+
 # Questions
 # BWA
 
@@ -120,6 +125,19 @@ It can be seen that there is a distinct differences in the rate of expression of
 - In the metagenomics project, the data doesn’t offer enough statistical power for a
   differential expression analysis. Why not? What can you still tell from the data only
   from the read counts?
+
+# DESEQ
+
+- If your expression results differ from those in the published article, why could it be?
+- How do the different samples and replicates cluster together?
+- What effect and implications has the p-value selection in the expression results?
+- What is the q-value and how does it differ from the p-value? Which one should you
+  use to determine if the result is statistically significant?
+- Do you need a normalization step? What would you normalize against? Does
+  DESeq do it?
+- What would you do to increase the statistical power of your expression analysis?
+- In the metagenomics project, the data doesn’t offer enough statistical power for a
+  differential expression analysis. Why not? What can you still tell from the data?
 
 
 
