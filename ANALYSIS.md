@@ -88,28 +88,30 @@ tRNA: 51
 
 tmRNA: 1
 
-Pokka was ran and it identified 2679 genes of which 2621 are CDS The result is almost similar to the results from the article, where they have 2541 genes with 2,486 coding sequence. The difference in numbers  might be due to difference in paramters used while runnng prokka to identify these genes.
+Pokka was ran and it identified 2679 genes of which 2621 are CDS The result is almost similar to the results from the article, where they have 2541 genes with 2,486 coding sequence. The difference in numbers might be due to difference in paramters used while runnng prokka to identify these genes.
 
+# Annotation Refinement
+The prokka annotation was rerun again with same assembly, but this time the .faa data of ML-04 species was downloaded from NCBI and used as a second input,and another flag --protein addaed to the proka code. This helps proka to annotate the genome based on the proteins from ML-04 genes.
+A great difference in the number of hypothetical proteins was noticed between the two annotations. In the annotation without the reference protein, I got 1343 while only 869 was seen with the annotation with the reference species. With this discripancies, I decided to use another tool to carry out the annotation. Another annotation was done with EggNog Mapper
+2621
 # EggNogMapper
 
-The results from prokka was validated using EggNOG-mapper. I used the [online server](http://eggnog-mapper.embl.de/) on the output data given by canu. The output of prokka containing all the proteins in nucleotide format (.ffa) didnot work out so I used the fasta contigs from the assembly as input for EggNOG-mapper.
+The results from prokka was validated using EggNOG-mapper. I used the [online server](http://eggnog-mapper.embl.de/) on the .ffa output data from  prokka annoation. 
+The results of prokka and EggNOG-mapper matches in majority of cases, but there was a differnce in the CDS ~1854 for EggNogMapper and 2621 for Prokka with functional predictions. From the dataset given by the article, we see that it contains about 1,846 CDSs with functional predictions and this makes the EggNogMapper annotation more reliable. This means that most of the CDS identified by prokka from the assembly are hyppthetical proteins and other stuffs. But some diferences also existed between prokka and EggNogMapper, for example the first protein prediction from prokka was  a hypothetical protein while in EggNo-Mapper was Glyco_transf_4,Glycos_transf_1
+Also eggNOG-mapper shows the taxa that was the best match and here it was Deinococcus-Thermus bacteria,and most of the preceeding ones came from Nitrospirae, the bacterial phylum to which Leptospirillum ferriphilum T belongs. For most proteins, Nitrospirae phylum was the best match, which suggests that the annotation is correct. But for some proteins, the best match was Bacteria. This might be due to the fact some proteins proteins are conserved among all bacterial species.Some proteins were not labelled neither as Nitropirae proteins nor as Bacteria proteins,horizontal gene transfer might be the cause of this. There may also be a lack of information about certain proteins in Nitrospirae. Regardless of the reason, this does not necessarily imply a wrong annotation, especially considering that most proteins are assigned to the correct phylum.
 
-The results of prokka and EggNOG-mapper matches in majority of cases (~1800) CDS with functional predictions. From the dataset given by the article, we see that it contains about 1,846 CDSs with functional predictions. This means that most of the CDS identified by prokka from the assembly could be hyppthetical proteins and other stuffs. But some diferences also existed between prokka and EggNogMapper, for example the first protein prediction from prokka was NADPH-dependent 7-cyano-7-deazaguanine reductase while in EggNo-Mapper was Glyco_transf_4,Glycos_transf_1
-
-While running Prokka, a previous annotation from strain ML-04 was used as a reference. eggNOG-mapper shows the taxa that was the best match and here it was Deinococcus-Thermus bacteria,and most of the preceeding ones came from Nitrospirae, the bacterial phylum to which Leptospirillum ferriphilum T belongs. For most proteins, Nitrospirae phylum was the best match, which suggests that the annotation is correct. But for some proteins, the best match was Bacteria. This might be due to the fact some proteins are conserved among all bacterial species.Some proteins were not labelled neither as Nitropirae proteins nor as Bacteria proteins,horizontal gene transfer might be the cause of this. There may also be a lack of information about certain proteins in Nitrospirae. Regardless of the reason, this does not necessarily imply a wrong annotation, especially considering that most proteins are assigned to the correct phylum.
-
-Given no contradictory information between annotations, and protein assignments are reasonable, eggNOG-mapper's output further supports the initial annotation.
+Given no contradictory information between annotations, and protein assignments are reasonable, eggNOG-mapper's output helps to validate the annotation.
 
 # Questions
 
 - What do measures like N50, N90, etc. mean? How can they help you evaluate the
-quality of your assembly? Which measure is the best to summarize the quality of
-the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
+  quality of your assembly? Which measure is the best to summarize the quality of
+  the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
 - How does your assembly compare with the reference assembly? What can have
-caused the differences?
+  caused the differences?
 - Why do you think your assembly is better/worse than the public one?
 - When running metaQuast for a metagenome, it may happen that very few contigs
-map back to the reference genomes.
+  map back to the reference genomes.
 - Is this expected?
 - Does that mean your assembly is bad? Why?
 
