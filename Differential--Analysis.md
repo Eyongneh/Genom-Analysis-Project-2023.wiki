@@ -103,7 +103,23 @@ More expressed genes in the bioleaching culture show higher levels of expression
 HeatMap of selected genes of interest that are discusssed in the papaer believed to be responsible for the metabolic capabalities of species grown in the Bioleaching condition.
 It can be seen that there is a distinct differences in the rate of expression of these gene in these two conditions. Most of the genes highly expressed in the Bioleaching condition are either lowly or not expressed expressed in the contineous condition
 
+# Questions
+# BWA
 
+ -What percentage of your reads map back to your contigs? Why do you think that is?
+- What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and 
+  eukaryotic projects?
+- What percentage of reads map to genes?
+- How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?
+- What do you interpret from your read coverage differences across the genome?
+- Do you see big differences between replicates?
+
+# HTSEQ
+- What is the distribution of the counts per gene? Are most genes expressed? How
+  many counts would indicate that a gene is expressed?
+- In the metagenomics project, the data doesn’t offer enough statistical power for a
+  differential expression analysis. Why not? What can you still tell from the data only
+  from the read counts?
 
 
 
