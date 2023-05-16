@@ -117,27 +117,60 @@ L.ferriphilum in bioleaching cultures also form biofilms, which explains the inc
 Some cytochrome related genes have an increased expression in bioleaching cultures. This seems to be related to a change in stress condition, probably the same which caused an increase in expression for metal resistance genes. In the article it is mentioned that nitrogen fixation, oxidative stress response and pH homeostasis genes were not too affected by the change due to the controlled conditions of the experiment. If the bioleaching cultures had been exposed to more environmental stress, we might have seen changes in the expression of these genes, and maybe even more changes in the cytochromes
 Generally, the results from this analysis seems to agree with the findings from the article from Christel et al, but more detailed analysis like grouping the genes into general functions, doing a KEGG Mapper pathway would give a clearer insight on the metabolic functions of the specie of interest
 # Questions
+
 **BWA**
 
  -What percentage of your reads map back to your contigs? Why do you think that is?
+  
+  ERR2036629 : 99.5% , ERR2036630: 99.56%  ERR2036631: 69.62%,  "ERR2036632: 71.96%,  ERR2036633 : 99.73%
 - What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and 
   eukaryotic projects?
+  
+  In eukaryotic organisms, there are intrones which causes gaps in the contigs while mapping the RNA reads back to it. There is another concern due to 
+  multiple splicing of proteins, which makes it harder also to map the RNA and get the proper count. This is not expected in case of prokaryotic 
+  organism
+
 - What percentage of reads map to genes?
+  ERR2036629 : 3.3% , ERR2036630: 2.7%  ERR2036631: 1.9%,  "ERR2036632: 20.05%,  ERR2036633 : 2.7%
+
 - How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?
+  57313450 for bioleaching samples and 128723538 for contineous samples
+
 - What do you interpret from your read coverage differences across the genome?
+  It can be seen that most of the genes are expressed, but some are over and under expressed according to the condition. And some genes are exclusively 
+  expressed only in the particular condition
+
 - Do you see big differences between replicates?
+  There is some variance between the biological replicates but they are around the same order of magnitude. The technical replicates, on the other hand, 
+  are exactly the same in every way except for one sample that is completely different.
 
 **HTSEQ**
 - What is the distribution of the counts per gene? Are most genes expressed? How
   many counts would indicate that a gene is expressed?
+ 
+  The expression count varies from 0 to ~250000 per gene and almost all the genes are expressed. The count information to say whether the gene is 
+  expressed depends on the treshold we keep, if gene with lower count is considered for analysis, most of the genes can be said to be expressed. If 
+  genes which are highly expressed is the requirement, small count with a treshold can be said to be not expressed.
+
+
 - In the metagenomics project, the data doesn’t offer enough statistical power for a
   differential expression analysis. Why not? What can you still tell from the data only
   from the read counts?
+  This due to the following reasons ;
+  Sample Size: Metagenomics datasets often have a limited number of samples or biological replicates and small samples affects statistical power
+  
+  Variability and Complexity: Metagenomic datasets typically contain complex microbial communities with diverse species and strains
 
+  Heterogeneity: Metagenomic datasets often exhibit high heterogeneity in microbial composition and abundance across samples
+ Despite low statistical power, we can still tell on the taxonomic profilling,functional profilling, diversity and comparative anaöysis
+  
 **DESEQ**
 
 - If your expression results differ from those in the published article, why could it be?
+ 
+
 - How do the different samples and replicates cluster together?
+  
 - What effect and implications has the p-value selection in the expression results?
 - What is the q-value and how does it differ from the p-value? Which one should you
   use to determine if the result is statistically significant?
@@ -146,6 +179,15 @@ Generally, the results from this analysis seems to agree with the findings from 
 - What would you do to increase the statistical power of your expression analysis?
 - In the metagenomics project, the data doesn’t offer enough statistical power for a
   differential expression analysis. Why not? What can you still tell from the data?
+
+# post Mapping questions
+- What is the structure of a SAM file, and how does it relate to a BAM file?
+- What is the structure of vcf and bcf files?
+- How many SNPs and INDELs do you get?
+- How is the quality of those variants?
+- What is the difference between the variant quality, the mapping quality and the
+  fastq quality?
+- How are these variantes distributed along the genome?
 
 
 
