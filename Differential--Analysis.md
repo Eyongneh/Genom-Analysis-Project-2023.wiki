@@ -1,3 +1,4 @@
+
 # RNA Mapping
 
 Using the trimmed reads from trimmomatics, we then map the reads to our genome and count the number of alignment on each gene. We can use Burrows Wheeler Alignment for this purpose(BWA tool). The algorithm we can use is BWA-MEM, which is for sequences between 70bp to 1 Mbp in length.
@@ -97,7 +98,10 @@ More expressed genes in the bioleaching culture show higher levels of expression
 
 
 
+![heat_clean](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/7739ba2e-5f7c-4b51-92f8-4c766935fcdb)
 
+HeatMap of selected genes of interest that are discusssed in the papaer believed to be responsible for the metabolic capabalities of species grown in the Bioleaching condition.
+It can be seen that there is a distinct differences in the rate of expression of these gene in these two conditions. Most of the genes highly expressed in the Bioleaching condition are either lowly or not expressed expressed in the contineous condition
 
 
 
