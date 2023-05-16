@@ -41,7 +41,25 @@ and pipped to HTSeq for reads counting.
 --order=pos : Data is sorted by alignment position
 
 --idattr=ID : Gff  attribute to be used as feature ID
+ 
+# Questions
+- How many reads have been discarded after trimming?
+ About 30986, it recieved 34624 reads and out putted 3271
+ 
+- How can this affect your future analyses and results?
+  It depends on several factors. If the discarded reads were biased in any way, that can have a large effect on the results of a differential 
+  expression analysis, skewing the ratio of reads. Assuming that Trimmomatic is not biased, if we are too strict in removing reads, it is possible that 
+  we will throw away too many of the reads from less expressed genes, effectively eliminating them from the analysis.
 
+- How is the quality of your data after trimming?
+  After Trimming the RNA data with Trimmomatic, the adapters disappeared and the Phred scores were high enough
+
+- What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+ 
+  These three options allow us to fine tune the allowed quality of bases in different parts of the read. SLIDING WINDOW takes the average quality of 
+  over a user-defined number of bases and compares to a user-defined score. It slides over the read and cuts where the quality is below the set score. 
+  The LEADING and TRAILING options do the same but only at the start and end of the read, respectively. However, they check the score of each base 
+  separately and cut each base that does not reach the user-defined threshold score until they reach one that does.
 
 # DESEQ Analysis
 
@@ -168,26 +186,53 @@ Generally, the results from this analysis seems to agree with the findings from 
 
 - If your expression results differ from those in the published article, why could it be?
  
+  The expression data seems promising from the analysis, where most of the genes from the paper could be found. But if the data differs, it could 
+  be due to parameters set to remove low quality reads, the reference genome which was produced which might be missing the genes to get the RNA data to 
+  get mapped.
 
 - How do the different samples and replicates cluster together?
-  
+
+  The replicates seem to be clusterd together with only 9% of the data variance. And the samples from different condition vary by 84%.
+
 - What effect and implications has the p-value selection in the expression results?
+  The selection of p-value depends upon the stringency on the output. If two cultures with very small changes in the experimental condition should be 
+  treated with a higher p-value to find any difference. Else if major difference have to be analysed or showcased, lower p-value can be used.
+
 - What is the q-value and how does it differ from the p-value? Which one should you
   use to determine if the result is statistically significant?
+
+  The q-value is a p-value that has been adjusted to take into account False Discovery Rate, which becomes an issue with multiple testing. As each 
+  condition and each gene is tested multiple times, using the q-value is the safer bet.
+
 - Do you need a normalization step? What would you normalize against? Does
   DESeq do it?
+ 
+  Normalisation is needed in order to be able to compare between samples. DESeq requires an input of raw counts and performs the normalisation itself. 
+  It corrects for library size, which means that it will normalise it so the total number of reads is the same for all the samples, which will make the 
+  counts for each gene comparable between samples.
+
 - What would you do to increase the statistical power of your expression analysis?
+ 
+  Technical replicates can improve statistical power to an extend and can get void of technical errors. But to increase the power drastically, 
+  biological replicates are needed
+
 - In the metagenomics project, the data doesn’t offer enough statistical power for a
   differential expression analysis. Why not? What can you still tell from the data?
+  taxonomic profilling,functional profilling, diversity and comparative anaöysis
 
 # post Mapping questions
+
 - What is the structure of a SAM file, and how does it relate to a BAM file?
+
+  A SAM file has, for each read in it, a header with the name of the read, the name of the reference and the position of the read on the reference 
+  sequence. It also includes some other information in the header about the quality of the mapping and where the next read maps. Finally, it includes 
+  the sequence of the read and a quality score for each base. A BAM file is simply a compressed, binary version of a SAM file. It includes all the same 
+  information but is considerably smaller and can't be read by a normal text editor.
 - What is the structure of vcf and bcf files?
-- How many SNPs and INDELs do you get?
-- How is the quality of those variants?
-- What is the difference between the variant quality, the mapping quality and the
-  fastq quality?
-- How are these variantes distributed along the genome?
+ 
+  A vcf or variant call format stores gene sequence variation. It consists in a header where lines start with # or ##, and the variant information in 8 
+  mandatory tab separated columns. A bcf file is the binary equivalent
+
 
 
 
