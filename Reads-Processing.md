@@ -34,7 +34,11 @@ fastqc -t 2 ${input_file}/* -o ${output_files}/
 
 -o is the output files
 
-From the output ther is a suggestion that reads are  of low-quality, as they do not really agree with all quality criterias.Considering issues with DNA read quality as well,this does not really look surprising. An example of these quality issues are overrepresented sequences, which affect all read files to some extent; in most of them, the results issued an error in FastQC, and the rest showed a warning. Sequence length sections also raise a warning, since all sequences are not of the same length. The following figures illustrate issues with read quality.
+From the output ther is a suggestion that reads are  of low-quality, as they do not really agree with all quality criterias.Considering issues with DNA read quality as well,this does not really look surprising. An example of these quality issues are overrepresented sequences, which affect all read files to some extent; in most of them, the results issued an error in FastQC, and the rest showed a warning. Sequence length sections also raise a warning, since all sequences are not of the same length. The following figures illustrate issues with read quality. The before and after reads trimming are shown below
+
+![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/bd644255-2607-4f6c-a1e9-369da6a7c139)
+
+**Reads before Trimming of per base sequence quality**
 
 ![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/93385ed7-7f85-4199-929b-67cec7848669)
 
