@@ -178,83 +178,30 @@ problems during subsequent analyses?
   softwares?
   Results were consistent to some extent, but EggNog Mapper didnt annotate hypothetical proteins.The main differences were in the output format. The 
   information from eggNOG-mapper  had extra information like the  KEEG ID which completes the annotation from Prokka
+# Synteny
 
+-How relevant is the output format that you choose?
 
-# DESEQ Analysis
+  It is relevant because the visualisation software require a specific format for the input file. For example, while ACT requires tab separated values
 
-In this section, differential expression analysis is conducted to find the difference in gene expression between the two conditions (continuous culture with iron and bioleaching cultures containing chalcopyrite(CuFeS2)) in which the organism have grown. For this analysis, output of htseq is used in a R package called DESeq2. The input for DESeq2 is created as from the [manual](https://bioc.ism.ac.jp/packages/2.14/bioc/vignettes/DESeq2/inst/doc/beginner.pdf). The two input files for the DESeq2 are two tables, one with the counts and the the other with the two conditions
+-How do the resulting hits vary when you change the minimum e-value?
+  The e-value determines how random the sequence was aligned with the target sequence and lower values are better. When minimum e-value is raised, it 
+  can cause to hit random region of the target sequence. To obtain more accurte result, the lower e-value has to be considered. For a smaller query 
+  sequence, the e-value might be higher due to random hits
+- How is the alignment score calculated?
+  The alignment score is calculated as the sum of substitution and gap scores. Substitution scores are given by a table, such as the BLOSUM or PAM 
+  tables, and give points depending on how "close" the given amino acid or nucleotide is to it's counterpart in the other sequence. The gap score is the 
+  sum of a gap opening penalty (G) and the gap extension penalty (L), typically set to high G and low L. The best alignment is the one with the lowest 
+  score, though this does not necessarily mean that the highest scoring sequence is truly the most related.
 
-![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/f9941d2c-04ad-4fa7-9e5e-82720dc8b6c2)
-
-**Table 1: Table with counts from each HTSEQ sample**
-
-![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/102d6082-d602-486c-ad40-b0fafab89734)
-
-**Table 2 : Table with each sample amd its condition (metadData)**
-
-The above datasets were inported into R using the following codes:
-
-HTSEQ.combined <- read.csv("C:/Users/HP/Desktop/GENOME ANALYSIS/HTSEQ Files/HTSEQ combined.csv")
-
-sampleFiles <- grep("ERR",list.files(directory),value=TRUE)
-sampleNames <- c("ERR2036629",  "ERR2036630",  "ERR2036631",  "ERR2036632", "ERR2036633")
-sampleCondition <- c("Continuous",  "Continuous",  "Bioleaching",  "Bioleaching", "Continuous")
-
-sampleTable <- data.frame(sampleName = sampleNames,
-                          fileName = sampleFiles,
-                          condition = sampleCondition)
-
-From the both input files, a DESeq dataset(dds) was created using the following code:
-
-**dds <- DESeqDataSetFromMatrix(countData=HTSEQ.combined,**
+- How important is the number of threads when you blast against a database, or
+  against a particular sequence?
  
-                              **colData=metaData, **
-
-                              **design=~condition, tidy=TRUE)**
-
- Summary results of differential expression was obtained by using the function **results(dds)**. The output shows the number and percentage of genes that are more expressed (up) or less expressed (down) in the Bioleaching culture samples as to the Continuous culture samples.
-
-![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/858c4389-737a-4c72-9748-c6a2445d7680)
-
-It is seen that arount ~395(15.3%) genes are differentially expressed.
-
-Different summary plots (PCA) was constructed from the dds dataset  or res results
-![Rplot_PCA](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/a8107f28-f057-4eab-aaf9-333cb797abb0)
-
-**PCA plot showing expression levels in the two conditions**
-
-When we plot the samples,two differentiated clusters can be seen, one with Bioleaching samples  and the other with continuoes culture. 84% of the variance is explained by PC1, which tells about the difference between the two types of cultures conditions This supports differential expression of the organism in different conditions. The PC2 having 9% of the variation explains differences between the samples. This suggests that, majority of the difference is between the cultures conditions and there is a small fraction of difference between samples which may be due to experimental conditions, environmental conditions and others.
-
-![Rplot valcano new](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/9ac2242b-2ac2-41f7-99ad-3a2082d43f3f)
-
-More expressed genes in the bioleaching culture show higher levels of expression than those which are more expressed under continues conditions. Moreover, those genes with a higher expression for the bioleaching culture are more significant overall, as they appear closer to the upper right corner in the figure above
-
-![Rplot_newMAplot](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/d714ce55-5d7b-4345-a246-515b2924b293)
-
-**MA plot showing expression anaysis**
+  A higher number of threads allows BLAST to work more quickly, processing available data at a faster rate. This is effective for both searching a 
+  database and a particular sequence, as long as the database is available locally. However, if blasting against only a single sequence, a single 
+  thread should be enough, unless the sequence is extremely large
 
 
-![heat_clean](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/7739ba2e-5f7c-4b51-92f8-4c766935fcdb)
-
-HeatMap of selected genes of interest that are discusssed in the papaer believed to be responsible for the metabolic capabalities of species grown in the Bioleaching condition.
-It can be seen that there is a distinct differences in the rate of expression of these gene in these two conditions. Most of the genes highly expressed in the Bioleaching condition are either lowly or not expressed expressed in the contineous condition
-
-Also from filtering the data to plot heatmap for significant important genes, I tried to extract the genes and their functions to see if they are actually associated with the metabolic pathways discussed in the paper
-
-![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/c8299846-6ab1-4161-af3a-15e107a474d9)
-
-# Discussion
-In  the Heatmap image above , we can see a heat map which contains those genes with a log FC larger than 3 (in absolute values) and an adjusted p-value lower than 0.05, the cutoff for the p-value is more stringent mainly because with a looser p-value there were too many significant genes to interpret. Moreover, these are the genes that present the clearest differences between contineous and bioleaching cultures, so they should give an insight as to where the biggest differences lie.
-
-In gene ID and function table,we can see diffrence in expressions of genes corresponding to polysaccharide synthesis, metal resistance, cytochrome genes, oxidative stress response and nitrogen fixation. Moreover, bioleaching cultures seem to have a higher expression in general, at least for most of the genes in the heatmap.
-With the information from the article,from the heatmap, L. ferriphilum in bioleaching cultures would attach to the mineral, thus making use of the motility and chemotaxis genes; as well as metal resistance. The metal resistance genes present in the heatmap(medium expressed) are mostly copper efflux proteins, which is consistent as chalcopyrite (CuFeS2) as the bioleached mineral contains copper
-
-L.ferriphilum in bioleaching cultures also form biofilms, which explains the increase in expression for some polysaccharide related genes. It is mentioned by Christel et al. that the expression of these biofilm genes might have been higher if the cells from the biofilms themselves were the ones sequenced instead of the cells in the bacteria medium.
-
-Some cytochrome related genes have an increased expression in bioleaching cultures. This seems to be related to a change in stress condition, probably the same which caused an increase in expression for metal resistance genes. In the article it is mentioned that nitrogen fixation, oxidative stress response and pH homeostasis genes were not too affected by the change due to the controlled conditions of the experiment. If the bioleaching cultures had been exposed to more environmental stress, we might have seen higher changes in the expression of these genes, and maybe even more  higher changes in the cytochrome genes
-Generally, the results from this analysis seems to agree with the findings from the article from Christel et al, but more detailed analysis like grouping the genes into general functions, doing a KEGG Mapper pathway would give a clearer insight on the metabolic functions of the specie of interest
-Also maybe a  use of another software to assembly might improve this analysis to get more closely similar results to the paper.
-# Questions
 
 **BWA**
 
@@ -352,6 +299,85 @@ Also maybe a  use of another software to assembly might improve this analysis to
  
   A vcf or variant call format stores gene sequence variation. It consists in a header where lines start with # or ##, and the variant information in 8 
   mandatory tab separated columns. A bcf file is the binary equivalent
+
+
+
+
+
+# DESEQ Analysis
+
+In this section, differential expression analysis is conducted to find the difference in gene expression between the two conditions (continuous culture with iron and bioleaching cultures containing chalcopyrite(CuFeS2)) in which the organism have grown. For this analysis, output of htseq is used in a R package called DESeq2. The input for DESeq2 is created as from the [manual](https://bioc.ism.ac.jp/packages/2.14/bioc/vignettes/DESeq2/inst/doc/beginner.pdf). The two input files for the DESeq2 are two tables, one with the counts and the the other with the two conditions
+
+![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/f9941d2c-04ad-4fa7-9e5e-82720dc8b6c2)
+
+**Table 1: Table with counts from each HTSEQ sample**
+
+![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/102d6082-d602-486c-ad40-b0fafab89734)
+
+**Table 2 : Table with each sample amd its condition (metadData)**
+
+The above datasets were inported into R using the following codes:
+
+HTSEQ.combined <- read.csv("C:/Users/HP/Desktop/GENOME ANALYSIS/HTSEQ Files/HTSEQ combined.csv")
+
+sampleFiles <- grep("ERR",list.files(directory),value=TRUE)
+sampleNames <- c("ERR2036629",  "ERR2036630",  "ERR2036631",  "ERR2036632", "ERR2036633")
+sampleCondition <- c("Continuous",  "Continuous",  "Bioleaching",  "Bioleaching", "Continuous")
+
+sampleTable <- data.frame(sampleName = sampleNames,
+                          fileName = sampleFiles,
+                          condition = sampleCondition)
+
+From the both input files, a DESeq dataset(dds) was created using the following code:
+
+**dds <- DESeqDataSetFromMatrix(countData=HTSEQ.combined,**
+ 
+                              **colData=metaData, **
+
+                              **design=~condition, tidy=TRUE)**
+
+ Summary results of differential expression was obtained by using the function **results(dds)**. The output shows the number and percentage of genes that are more expressed (up) or less expressed (down) in the Bioleaching culture samples as to the Continuous culture samples.
+
+![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/858c4389-737a-4c72-9748-c6a2445d7680)
+
+It is seen that arount ~395(15.3%) genes are differentially expressed.
+
+Different summary plots (PCA) was constructed from the dds dataset  or res results
+![Rplot_PCA](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/a8107f28-f057-4eab-aaf9-333cb797abb0)
+
+**PCA plot showing expression levels in the two conditions**
+
+When we plot the samples,two differentiated clusters can be seen, one with Bioleaching samples  and the other with continuoes culture. 84% of the variance is explained by PC1, which tells about the difference between the two types of cultures conditions This supports differential expression of the organism in different conditions. The PC2 having 9% of the variation explains differences between the samples. This suggests that, majority of the difference is between the cultures conditions and there is a small fraction of difference between samples which may be due to experimental conditions, environmental conditions and others.
+
+![Rplot valcano new](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/9ac2242b-2ac2-41f7-99ad-3a2082d43f3f)
+
+More expressed genes in the bioleaching culture show higher levels of expression than those which are more expressed under continues conditions. Moreover, those genes with a higher expression for the bioleaching culture are more significant overall, as they appear closer to the upper right corner in the figure above
+
+![Rplot_newMAplot](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/d714ce55-5d7b-4345-a246-515b2924b293)
+
+**MA plot showing expression anaysis**
+
+
+![heat_clean](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/7739ba2e-5f7c-4b51-92f8-4c766935fcdb)
+
+HeatMap of selected genes of interest that are discusssed in the papaer believed to be responsible for the metabolic capabalities of species grown in the Bioleaching condition.
+It can be seen that there is a distinct differences in the rate of expression of these gene in these two conditions. Most of the genes highly expressed in the Bioleaching condition are either lowly or not expressed expressed in the contineous condition
+
+Also from filtering the data to plot heatmap for significant important genes, I tried to extract the genes and their functions to see if they are actually associated with the metabolic pathways discussed in the paper
+
+![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/c8299846-6ab1-4161-af3a-15e107a474d9)
+
+# Discussion
+In  the Heatmap image above , we can see a heat map which contains those genes with a log FC larger than 3 (in absolute values) and an adjusted p-value lower than 0.05, the cutoff for the p-value is more stringent mainly because with a looser p-value there were too many significant genes to interpret. Moreover, these are the genes that present the clearest differences between contineous and bioleaching cultures, so they should give an insight as to where the biggest differences lie.
+
+In gene ID and function table,we can see diffrence in expressions of genes corresponding to polysaccharide synthesis, metal resistance, cytochrome genes, oxidative stress response and nitrogen fixation. Moreover, bioleaching cultures seem to have a higher expression in general, at least for most of the genes in the heatmap.
+With the information from the article,from the heatmap, L. ferriphilum in bioleaching cultures would attach to the mineral, thus making use of the motility and chemotaxis genes; as well as metal resistance. The metal resistance genes present in the heatmap(medium expressed) are mostly copper efflux proteins, which is consistent as chalcopyrite (CuFeS2) as the bioleached mineral contains copper
+
+L.ferriphilum in bioleaching cultures also form biofilms, which explains the increase in expression for some polysaccharide related genes. It is mentioned by Christel et al. that the expression of these biofilm genes might have been higher if the cells from the biofilms themselves were the ones sequenced instead of the cells in the bacteria medium.
+
+Some cytochrome related genes have an increased expression in bioleaching cultures. This seems to be related to a change in stress condition, probably the same which caused an increase in expression for metal resistance genes. In the article it is mentioned that nitrogen fixation, oxidative stress response and pH homeostasis genes were not too affected by the change due to the controlled conditions of the experiment. If the bioleaching cultures had been exposed to more environmental stress, we might have seen higher changes in the expression of these genes, and maybe even more  higher changes in the cytochrome genes
+Generally, the results from this analysis seems to agree with the findings from the article from Christel et al, but more detailed analysis like grouping the genes into general functions, doing a KEGG Mapper pathway would give a clearer insight on the metabolic functions of the specie of interest
+Also maybe a  use of another software to assembly might improve this analysis to get more closely similar results to the paper.
 
 
 
