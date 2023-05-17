@@ -76,6 +76,45 @@ problems during subsequent analyses?
   The LEADING and TRAILING options do the same but only at the start and end of the read, respectively. However, they check the score of each base 
   separately and cut each base that does not reach the user-defined threshold score until they reach one that does.
 
+# Assembly
+
+-What information can you get from the plots and reports given by the assembler (if
+  you get any)?
+
+  When Canu is run, the following information is obtained; k-mer occurrence, initial number of reads, number of trimmed reads, number of corrected reads 
+  and others.Quality measures, such as the coverage and the N50 value can be gotten.
+
+-What intermediate steps generate informative output about the assembly?
+
+  The intermediate steps of quality checking and trimming generate useful information. For example, the read length histogram and overlap information 
+  can 
+  inform us of the general quality of the data that is being used.
+
+- How many contigs do you expect? How many do you obtain?
+
+  We should expect atleast one contig, but I got three contigs
+ 
+- What is the difference between a ‘contig’ and a ‘unitig’?
+
+  A unitig is a group of true overlapping fragments from overlapping sections of the genome (non-repetitive) that together make a common sequence and 
+  donot overlap fragments that conflict the common sequence.
+  A contig is a contiguous sequence of ordered unitigs and do not have gaps.
+
+-What is the difference between a ‘contig’ and a ‘scaffold’?
+  A contig is a contiguous sequence of ordered unitigs and do not have gaps
+  A scaffold is a collection of contigs, of which their order and orientation is known but there are gaps of known length but unknown sequence between 
+  the contigs. Contigs can be assembled into scaffolds if there are paired reads with one of the reads in one contig and the other one in a different 
+  one.
+
+- What are the k-mers? What k-mer(s) should you use? What are the problems and
+  benefits of choosing a small kmer? And a big k-mer?
+  
+  k-mers are subsequences of length k contained within a biological sequence and it is used to construct de Bruijn graph. Smaller k-mer length causes 
+  more overlap graphs and can identify even reads with small overlap, but which makes complicated de Bruijn graph to solve which is computationally 
+  expensive, a larger k-mer graph would decrease complexity of the de Bruijn graph and also can help cover the entire repeat region but would miss out 
+  region with small overlaps.
+
+
 # DESEQ Analysis
 
 In this section, differential expression analysis is conducted to find the difference in gene expression between the two conditions (continuous culture with iron and bioleaching cultures containing chalcopyrite(CuFeS2)) in which the organism have grown. For this analysis, output of htseq is used in a R package called DESeq2. The input for DESeq2 is created as from the [manual](https://bioc.ism.ac.jp/packages/2.14/bioc/vignettes/DESeq2/inst/doc/beginner.pdf). The two input files for the DESeq2 are two tables, one with the counts and the the other with the two conditions
