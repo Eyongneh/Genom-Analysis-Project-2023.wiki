@@ -60,12 +60,6 @@ We can see that the GC content deviates from the normal distribution as the refr
 
  From the above figure, there are high Levels of duplications, and the percentage of sequences remaining after duplication was below 5%.A high duplication rate can indicate potential issues with the RNA sequencing library preparation, such as PCR amplification bias or over-amplification of the library.
 
-# Questions
-
-- How many reads have been discarded after trimming?
-- How can this affect your future analyses and results?
-- How is the quality of your data after trimming?
-- What do the LEADING, TRAILING and SLIDINGWINDOW options do?
 
 
 
