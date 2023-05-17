@@ -15,42 +15,6 @@ The quality checks that Canu ran on the data showed that most of the sequenced r
 
 The result of the assembly was a total of 3 contigs, with the largest one being 2567294 bases long. This and the other two contigs was a bit longer than the sequence used by Christel et al in the article, their sequence was 2569357 bases long. This was then evaluated in the next step of the analysis.
 
-## Questions
--What information can you get from the plots and reports given by the assembler (if
-  you get any)?
-
-  When Canu is run, the following information is obtained; k-mer occurrence, initial number of reads, number of trimmed reads, number of corrected reads 
-  and others.Quality measures, such as the coverage and the N50 value can be gotten.
-
--What intermediate steps generate informative output about the assembly?
-
-  The intermediate steps of quality checking and trimming generate useful information. For example, the read length histogram and overlap information 
-  can 
-  inform us of the general quality of the data that is being used.
-
-- How many contigs do you expect? How many do you obtain?
-
-  We should expect atleast one contig, but I got three contigs
- 
-- What is the difference between a ‘contig’ and a ‘unitig’?
-
-  A unitig is a group of true overlapping fragments from overlapping sections of the genome (non-repetitive) that together make a common sequence and 
-  donot overlap fragments that conflict the common sequence.
-  A contig is a contiguous sequence of ordered unitigs and do not have gaps.
-
--What is the difference between a ‘contig’ and a ‘scaffold’?
-  A contig is a contiguous sequence of ordered unitigs and do not have gaps
-  A scaffold is a collection of contigs, of which their order and orientation is known but there are gaps of known length but unknown sequence between 
-  the contigs. Contigs can be assembled into scaffolds if there are paired reads with one of the reads in one contig and the other one in a different 
-  one.
-
-- What are the k-mers? What k-mer(s) should you use? What are the problems and
-  benefits of choosing a small kmer? And a big k-mer?
-  
-  k-mers are subsequences of length k contained within a biological sequence and it is used to construct de Bruijn graph. Smaller k-mer length causes 
-  more overlap graphs and can identify even reads with small overlap, but which makes complicated de Bruijn graph to solve which is computationally 
-  expensive, a larger k-mer graph would decrease complexity of the de Bruijn graph and also can help cover the entire repeat region but would miss out 
-  region with small overlaps.
 
 ## Asssembly Evaluation
 After the assembly, assessing its quality is needed to see if it had to be reassembled or rechecked. For this, various software were used,I used QUAST and MUMmerplot as an extra check on the evaluation analysis were used for this purpose
