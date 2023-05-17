@@ -119,28 +119,6 @@ The blastn search will output a BLAST archive file, indicated by the - outfmt 6 
 
 There are some glaring similarities as was expected. These is because these organisms are very closely related. There are three blocks of the genome in Leptospirillum ferriphilum T where the order is swapped compared to the ML-04 strain (hence the blue color), but within these blocks, genes follow the same order. In regions of lower homology marked in red,the genes seems to be oriented similarly in both strains, the percentage of identity is between 90-100%. Generally we can conclude that the order of genes is conserved, but genomic fragments are inverted. 
 
-# Question
-
--How relevant is the output format that you choose?
-
-  It is relevant because the visualisation software require a specific format for the input file. For example, while ACT requires tab separated values
-
--How do the resulting hits vary when you change the minimum e-value?
-  The e-value determines how random the sequence was aligned with the target sequence and lower values are better. When minimum e-value is raised, it 
-  can cause to hit random region of the target sequence. To obtain more accurte result, the lower e-value has to be considered. For a smaller query 
-  sequence, the e-value might be higher due to random hits
-- How is the alignment score calculated?
-  The alignment score is calculated as the sum of substitution and gap scores. Substitution scores are given by a table, such as the BLOSUM or PAM 
-  tables, and give points depending on how "close" the given amino acid or nucleotide is to it's counterpart in the other sequence. The gap score is the 
-  sum of a gap opening penalty (G) and the gap extension penalty (L), typically set to high G and low L. The best alignment is the one with the lowest 
-  score, though this does not necessarily mean that the highest scoring sequence is truly the most related.
-
-- How important is the number of threads when you blast against a database, or
-  against a particular sequence?
- 
-  A higher number of threads allows BLAST to work more quickly, processing available data at a faster rate. This is effective for both searching a 
-  database and a particular sequence, as long as the database is available locally. However, if blasting against only a single sequence, a single 
-  thread should be enough, unless the sequence is extremely large
 
 
 
