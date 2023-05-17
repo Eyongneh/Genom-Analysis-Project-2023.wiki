@@ -95,34 +95,7 @@ Also eggNOG-mapper shows the taxa that was the best match and here it was Deinoc
 Given no contradictory information between annotations, and protein assignments are reasonable, eggNOG-mapper's output helps to validate the annotation.
 
 
-# Questions
 
-- What types of features are detected by the software? Which ones are more reliable
-  a priori?
-
-  The tool used for feature detection is prokka. It can identify features like CDS, rRNA, tRNA, signal peptide, genes, repeat region and misc RNA. Since 
-  the organism is prokaryote, we can rely on all the features by it.
-
-- How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
-  The following features were detected organism: Genus species strain
-
-  My sample :No. of RNA genes (rRNA/tRNA/tmRNA) 6/51/1, contigs: 2, bases: 2619189, CDS: 2621
-  Author : No. of RNA genes (rRNA/tRNA/tmRNA) 6/48/1, contigs : ,bases: 2,331,855 , CDS: 1876
-
-- Why is it more difficult to do the functional annotation in eukaryotic genomes?
-
-- How many genes are annotated as ‘hypothetical protein’? Why is that so? How
-  would you tackle that problem?
-  1343  genes, so I decided to do annotation refinement and got 869 genes. I also used another tool EggNog Mapper to annotate and got just 1 
-  hypothetical protein
-
-- How can you evaluate the quality of the obtained functional annotation?
-  One option would be to combine annotations from different software and see whether there is consensus between them or not
-
-- How comparable are the results obtained from two different structural annotation
-  softwares?
-  Results were consistent to some extent, but EggNog Mapper didnt annotate hypothetical proteins.The main differences were in the output format. The 
-  information from eggNOG-mapper  had extra information like the  KEEG ID which completes the annotation from Prokka
 
 # Synterny Comparism
 
