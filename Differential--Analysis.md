@@ -43,7 +43,10 @@ and pipped to HTSeq for reads counting.
 --idattr=ID : Gff  attribute to be used as feature ID
 
 
-# Question FastQc
+# Question And Answers
+
+# FastQc
+
  What is the structure of a FASTQ file?
 - How is the quality of the data stored in the FASTQ files? How are paired reads
  identified?
@@ -52,6 +55,9 @@ and pipped to HTSeq for reads counting.
 problems during subsequent analyses?
  
 # Questions
+
+# Reads Processsing
+
 - How many reads have been discarded after trimming?
  About 30986, it recieved 34624 reads and out putted 3271
  
@@ -137,12 +143,13 @@ Also from filtering the data to plot heatmap for significant important genes, I 
 In  the Heatmap image above , we can see a heat map which contains those genes with a log FC larger than 3 (in absolute values) and an adjusted p-value lower than 0.05, the cutoff for the p-value is more stringent mainly because with a looser p-value there were too many significant genes to interpret. Moreover, these are the genes that present the clearest differences between contineous and bioleaching cultures, so they should give an insight as to where the biggest differences lie.
 
 In gene ID and function table,we can see diffrence in expressions of genes corresponding to polysaccharide synthesis, metal resistance, cytochrome genes, oxidative stress response and nitrogen fixation. Moreover, bioleaching cultures seem to have a higher expression in general, at least for most of the genes in the heatmap.
-With the information from the article,from the heatmap, L. ferriphilum in bioleaching cultures would attach to the mineral, thus making use of the motility and chemotaxis genes; as well as metal resistance. The metal resistance genes present in the heatmap(highly expressed) are mostly copper efflux proteins, which is consistent as chalcopyrite (CuFeS2) as the bioleached mineral contains copper
+With the information from the article,from the heatmap, L. ferriphilum in bioleaching cultures would attach to the mineral, thus making use of the motility and chemotaxis genes; as well as metal resistance. The metal resistance genes present in the heatmap(medium expressed) are mostly copper efflux proteins, which is consistent as chalcopyrite (CuFeS2) as the bioleached mineral contains copper
 
-L.ferriphilum in bioleaching cultures also form biofilms, which explains the increase in expression for some polysaccharide related genes. It is mentioned by Christel et al. that the expression of these biofilm genes might have been higher if the cells from the biofilms themselves were the ones sequenced instead of the cells in the supernatant medium.
+L.ferriphilum in bioleaching cultures also form biofilms, which explains the increase in expression for some polysaccharide related genes. It is mentioned by Christel et al. that the expression of these biofilm genes might have been higher if the cells from the biofilms themselves were the ones sequenced instead of the cells in the bacteria medium.
 
-Some cytochrome related genes have an increased expression in bioleaching cultures. This seems to be related to a change in stress condition, probably the same which caused an increase in expression for metal resistance genes. In the article it is mentioned that nitrogen fixation, oxidative stress response and pH homeostasis genes were not too affected by the change due to the controlled conditions of the experiment. If the bioleaching cultures had been exposed to more environmental stress, we might have seen changes in the expression of these genes, and maybe even more changes in the cytochromes
+Some cytochrome related genes have an increased expression in bioleaching cultures. This seems to be related to a change in stress condition, probably the same which caused an increase in expression for metal resistance genes. In the article it is mentioned that nitrogen fixation, oxidative stress response and pH homeostasis genes were not too affected by the change due to the controlled conditions of the experiment. If the bioleaching cultures had been exposed to more environmental stress, we might have seen higher changes in the expression of these genes, and maybe even more  higher changes in the cytochrome genes
 Generally, the results from this analysis seems to agree with the findings from the article from Christel et al, but more detailed analysis like grouping the genes into general functions, doing a KEGG Mapper pathway would give a clearer insight on the metabolic functions of the specie of interest
+Also maybe a  use of another software to assembly might improve this analysis to get more closely similar results to the paper.
 # Questions
 
 **BWA**
