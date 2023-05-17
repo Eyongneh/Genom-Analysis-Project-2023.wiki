@@ -54,7 +54,7 @@ and pipped to HTSeq for reads counting.
 - What can generate the issues you observe in your data? Can these cause any
 problems during subsequent analyses?
  
-# Questions
+
 
 # Reads Processsing
 
@@ -113,6 +113,43 @@ problems during subsequent analyses?
   more overlap graphs and can identify even reads with small overlap, but which makes complicated de Bruijn graph to solve which is computationally 
   expensive, a larger k-mer graph would decrease complexity of the de Bruijn graph and also can help cover the entire repeat region but would miss out 
   region with small overlaps.
+
+# Assembly Evaluation
+
+- What do measures like N50, N90, etc. mean? How can they help you evaluate the
+  quality of your assembly? Which measure is the best to summarize the quality of
+  the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
+  
+  N50 is defined as the smalle contig S in the sorted list of all the contigs, where the cumulative length of largest contig to contig S at least 50 % 
+  of the total length of the genome. This in N90 becomes 90% of the genome size. This is used to assess the quality of the assembly and larger the N50 
+  and N90 are the number of contig decreases, which increases assembly quality. There is no one shot answer for this, we need to consider the length of 
+  N50 to understand the quality of the assembly, the largest contig size to see the coverage on the reference genome, the total size of the genome and 
+  its completeness to compare with reference. It is best to analyse with all the features and plus with a reference genome if available.
+
+- How does your assembly compare with the reference assembly? What can have
+  caused the differences?
+
+  The output assembly is little shorter than the reference, it can be due to stochastic seed in canu assembler. But the genome aligns completely with 
+  the reference, indicating that they are almost same
+
+- Why do you think your assembly is better/worse than the public one?
+
+  There doesn't seem to be a big difference between assemblies, as the dot plots were fine. Prokaryotic genomes are small and easy to assemble as they 
+  do not have repeats that are very long, and thus the assemblies are equal in spite of using different software. If I had to highlight a difference, it 
+  would be that the duplication/overlap in my assembly was eliminated by Circlator so maybe the quality is slightly higher in my assembly. However, the 
+  public assembly assembled the phage sequence which might also be interesting
+
+- When running metaQuast for a metagenome, it may happen that very few contigs
+  map back to the reference genomes.
+- Is this expected? 
+
+  Yes, it is expected that when running metaQuast for a metagenome, only a small fraction of contigs may map back to reference genomes. This is because 
+  metagenomic samples often contain a complex mixture of DNA from multiple organisms, including both known and unknown species
+  The reference genomes used in metaQuast are typically a limited set of well-characterized genomes that may not cover the full diversity present in the 
+  metagenomic sample. Additionally, the sample may contain novel or highly divergent organisms for which reference genomes do not exi
+- Does that mean your assembly is bad? Why?
+  No
+
 
 
 # DESEQ Analysis
