@@ -5,6 +5,8 @@ The first step of the analysis was to assemble the reads from the PacBio sequenc
 
 The following command was used to run Canu:
 
+[here](https://github.com/Eyongneh/Genom-Analysis-Project-2023/blob/main/Code/01_Canu_Assembly.sh)
+
 ![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/7ff3a2c1-2498-44f6-bda3-da92149056d0)
 
 -d to set the directory name for the output files
