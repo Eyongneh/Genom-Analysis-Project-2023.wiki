@@ -1,3 +1,5 @@
+# References
+
 Alexey Gurevich, Vladislav Saveliev, Nikolay Vyahhi and Glenn Tesler, QUAST: quality assessment tool for genome assemblies, Bioinformatics (2013) 29 (8): 1072-1075. doi: 10.1093/bioinformatics/btt086 First published online: February 19, 2013
 
 Anders, Simon, and Wolfgang Huber. 2010. ‘Differential Expression Analysis for Sequence Count Data’. Genome Biology 11 (10): R106. https://doi.org/10.1186/gb-2010-11-10-r106.
@@ -14,10 +16,6 @@ Koren S, Walenz BP, Berlin K, Miller JR, Phillippy AM. [Canu: scalable and accur
 
 Li H. (2013) Aligning sequence reads, clone sequences and assembly contigs with BWA-MEM. [arXiv:1303.3997v2](http://arxiv.org/abs/1303.3997) [q-bio.GN]
 
-M. I. Love, W. Huber, S. Anders: Moderated estimation of
-fold change and dispersion for RNA-Seq data with DESeq2.
-bioRxiv (2014). doi:10.1101/002832 [1]
-
 MUMmer3.0 is a joint development effort by Stefan Kurtz of the University of Hamburg and Adam Phillippy, Art Delcher and Steven Salzberg at TIGR. Stefan's contribution of the new suffix tree code was essential to making MUMmer3.0 an open source project. Please see the ACKNOWLEDGEMENTS file in the distribution for an updated list of contributors.
 
 Putri, Givanna H, Simon Anders, Paul Theodor Pyl, John E Pimanda, and Fabio Zanini. 2022. ‘Analysing High-Throughput Sequencing Data in Python with HTSeq 2.0’. Bioinformatics 38 (10): 2943–45. https://doi.org/10.1093/bioinformatics/btac166.
@@ -26,5 +24,27 @@ Seemann T.
 Prokka: rapid prokaryotic genome annotation
 Bioinformatics 2014 Jul 15;30(14):2068-9. [PMID:24642063](http://www.ncbi.nlm.nih.gov/pubmed/24642063)
 
- Stephan Christel, et al "Multi-omics Reveals the Lifestyle of the Acidophilic, MineralOxidizing Model Species Leptospirillum ferriphilumT 
+Stephan Christel, et al "Multi-omics Reveals the Lifestyle of the Acidophilic, MineralOxidizing Model Species Leptospirillum ferriphilumT 
 
+
+# Software Versions
+
+FastQC/0.11.9
+
+canu/2.0
+
+bwa/0.7.17
+
+samtools/1.17
+
+quast/5.0.2
+
+trimmomatic/0.39
+
+Prokka /1.14.5
+
+eggNOG-mapper/2.1.9
+
+htseq/2.0.2
+
+DESeq2_1.36.0
