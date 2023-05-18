@@ -3,11 +3,7 @@
 
 The first step of the analysis was to assemble the reads from the PacBio sequencing data provided by the authors of the L. ferriphilum paper. The tool chosen to perform this analysis was Canu, one of the relatively few assembly programs that support assembling sequences from only PacBio data. Canu not only assembles the reads into contigs but also performs a quality assessment and trims the reads of any low quality regions before assembling. For this reason, no thorough quality assessment was run separately on the reads before Canu was run
 
-The following command was used to run Canu:
-
-[here](https://github.com/Eyongneh/Genom-Analysis-Project-2023/blob/main/Code/01_Canu_Assembly.sh)
-
-![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/7ff3a2c1-2498-44f6-bda3-da92149056d0)
+The following code was used to run Canu: [here](https://github.com/Eyongneh/Genom-Analysis-Project-2023/blob/main/Code/01_Canu_Assembly.sh)
 
 -d to set the directory name for the output files
 genomeSize is obtained from the paper and given as 2.41 million bases
