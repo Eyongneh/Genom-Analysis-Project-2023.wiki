@@ -1,13 +1,7 @@
 
 # Trimming
 
-Reads were first preprocessed with Trimmomatic because, unlike Canu, the BWA aligner does not perform read preprocessing. The aim of this step was to remove adapters and low quality bases for subsequent analysis. The code was as it follows:
-
-trimmomatic PE -phred64 -threads 4 $input_path/ERR2036629_1.fastq.gz $input_path/ERR2036629_2.fastq.gz\
-ERR2036629_FP.fastq ERR2036629_FUP.fastq\
-ERR2036629_RP.fastq ERR2036629_RUP.fastq\
-LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36 \
-ILLUMINACLIP:$TRIMMOMATICS_ROOT/TruSeq3-PE.fa:2:30:10
+Reads were first preprocessed with Trimmomatic because, unlike Canu, the BWA aligner does not perform read preprocessing. The aim of this step was to remove adapters and low quality bases for subsequent analysis. The code was as it follows: [here]( https://github.com/Eyongneh/Genom-Analysis-Project-2023/blob/main/Code/0202_RNA_Trimmomatic.sh)
 
 The code works as follows:
 
