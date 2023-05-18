@@ -26,4 +26,5 @@ Seemann T.
 Prokka: rapid prokaryotic genome annotation
 Bioinformatics 2014 Jul 15;30(14):2068-9. [PMID:24642063](http://www.ncbi.nlm.nih.gov/pubmed/24642063)
 
+ Stephan Christel, et al "Multi-omics Reveals the Lifestyle of the Acidophilic, MineralOxidizing Model Species Leptospirillum ferriphilumT 
 
