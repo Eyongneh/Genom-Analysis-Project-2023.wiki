@@ -30,9 +30,7 @@ The following table is a summary report from QUAST's output
 
 Two out of the three contigs aligned to the reference genome; and one was labeled as missassembled, probably because the alignment to the reference genome was not perfector or because it is shorter, less reliable sequences than the longest contig, so it is unlikely that the contig contained relevant information and can be excluded from later analyses. So I removed the last contigs and continued the analysis with the other two 
 
-MUMmer is a tool that computes rapid alignments of entire genomes. With MUMmer, the Canu contigs file was aligned to the reference genome. Afterwards, a dot plot was computed by MUMmerplot. This was done sequentially in a bash script
-
-![image](https://github.com/Eyongneh/Genom-Analysis-Project-2023/assets/129198915/280e22a9-0300-4cef-9033-79907f027f7b)
+MUMmer is a tool that computes rapid alignments of entire genomes. With MUMmer, the Canu contigs file was aligned to the reference genome. Afterwards, a dot plot was computed by MUMmerplot. This was done sequentially in a bash script :  https://github.com/Eyongneh/Genom-Analysis-Project-2023/blob/main/Code/07_mumerplot.sh
 
 $INPUT and $REF are the contigs and reference sequence, respectively. -mum computes the matches between the two sequences, while -b and -c are for the sequence to compute both forward and reverse complement matches, and report them relative to the query sequence. -x, -y indicates the dimension of the  of the output plot, and --png its extension.
 
