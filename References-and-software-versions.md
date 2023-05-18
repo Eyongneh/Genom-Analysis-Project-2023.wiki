@@ -14,9 +14,16 @@ Koren S, Walenz BP, Berlin K, Miller JR, Phillippy AM. [Canu: scalable and accur
 
 Li H. (2013) Aligning sequence reads, clone sequences and assembly contigs with BWA-MEM. [arXiv:1303.3997v2](http://arxiv.org/abs/1303.3997) [q-bio.GN]
 
+M. I. Love, W. Huber, S. Anders: Moderated estimation of
+fold change and dispersion for RNA-Seq data with DESeq2.
+bioRxiv (2014). doi:10.1101/002832 [1]
 
 MUMmer3.0 is a joint development effort by Stefan Kurtz of the University of Hamburg and Adam Phillippy, Art Delcher and Steven Salzberg at TIGR. Stefan's contribution of the new suffix tree code was essential to making MUMmer3.0 an open source project. Please see the ACKNOWLEDGEMENTS file in the distribution for an updated list of contributors.
 
 Putri, Givanna H, Simon Anders, Paul Theodor Pyl, John E Pimanda, and Fabio Zanini. 2022. ‘Analysing High-Throughput Sequencing Data in Python with HTSeq 2.0’. Bioinformatics 38 (10): 2943–45. https://doi.org/10.1093/bioinformatics/btac166.
+
+Seemann T.
+Prokka: rapid prokaryotic genome annotation
+Bioinformatics 2014 Jul 15;30(14):2068-9. [PMID:24642063](http://www.ncbi.nlm.nih.gov/pubmed/24642063)
 
 
