@@ -3,28 +3,9 @@
 
 Using the trimmed reads from trimmomatics, we then map the reads to our genome and count the number of alignment on each gene. We can use Burrows Wheeler Alignment for this purpose(BWA tool). The algorithm we can use is BWA-MEM, which is for sequences between 70bp to 1 Mbp in length.
 
-The output of BWA produces alignement in SAM files, which can be sorted using samtools and corverted to BAM files. This sorted BAM alignment is then used in HTSeq to get the count information of each gene. HTSeq uses a GFF file format, which is one of the output file from prokka ( but I first removed all the fasta sequences in the GFF file). To produce alignment using BWA, we have to index our genome. The genome used here is output fna given by prokka.
+The output of BWA produces alignement in SAM files, which can be sorted using samtools and corverted to BAM files. This sorted BAM alignment is then used in HTSeq to get the count information of each gene. HTSeq uses a GFF file format, which is one of the output file from prokka ( but I first removed all the fasta sequences in the GFF file). To produce alignment using BWA, we have to index our genome. The genome used here is output fna given by prokka. The code can be found here : https://github.com/Eyongneh/Genom-Analysis-Project-2023/blob/main/Code/0204_RNA_Mapping_counting.sh
 
-    **for SAMPLE in ERR2036629 ERR2036630 ERR2036631 ERR2036632 ERR2036633**
-    **do**
-    **#Index the genome assembly**
-
-    **bwa index $REFERENCE**
-
-    **#Map the reads**
-
-    **bwa mem $REFERENCE $INPUT_FILE/${SAMPLE}_1P.fq.gz $INPUT_FILE/${SAMPLE}_2P.fq.gz | samtools sort -o ${SAMPLE}.bam -**
-
-    **#Index the sorted alignments to improve search speed**
-
-    **samtools index ${SAMPLE}.bam**
-
-    **#Count features**
-
-    **htseq-count --format=bam --stranded=reverse --type=CDS --order=pos --idattr=ID ${SAMPLE}.bam $ANNOTATION_FILE/03_prokkamodified_L_ferri.gff > 
-    ${SAMPLE}_htseq_counts.txt**
-
-    **done**
+    
 
 mem is the BWA algorithm used (BWA-MEM), which is designed for sequences ranging from 70bp-1Mbp. It is also the faster and more accurate out of the three different BWA algorithms.
 -o is the output from the indexing in Bam file format
